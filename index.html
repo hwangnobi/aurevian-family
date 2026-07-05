@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset='utf-8'><title>AUREVIAN FAMILY</title>
+<style>
+body{margin:0;font-family:Arial;background:url(background.png) center/cover fixed;color:#fff}
+.overlay{background:rgba(0,0,0,.6);min-height:100vh;padding:30px}
+.card{background:rgba(255,255,255,.1);padding:15px;border-radius:10px;margin:15px 0}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:6px}
+input{width:100%}
+</style></head><body><audio autoplay loop controls><source src='music.mp3'></audio>
+<div class='overlay'><h1>AUREVIAN FAMILY</h1>
+<input type=file id=logo accept=image/* onchange="logo.src=URL.createObjectURL(this.files[0])"><br><img id=logo style='max-height:120px'>
+<div class=card><h2>Struktur Keluarga</h2><table><tr><th>Nama</th><th>Jabatan</th><th>Keterangan</th></tr>
+<tr><td contenteditable>Nobi</td><td contenteditable>Leader</td><td contenteditable>Pemimpin</td></tr></table></div>
+<div class=card><h2>Log Barang</h2><table id=b><tr><th>Tanggal</th><th>Barang</th><th>Masuk/Keluar</th><th>Jumlah</th></tr></table>
+<button onclick="add('b',['Tanggal','Barang','Masuk/Keluar','Jumlah'])">Tambah</button></div>
+<div class=card><h2>Keuangan</h2><table id=k><tr><th>Tanggal</th><th>Deskripsi</th><th>Masuk</th><th>Keluar</th></tr></table>
+<button onclick="add('k',['Tanggal','Deskripsi','Masuk','Keluar'])">Tambah</button></div>
+<script>
+function add(id,arr){let t=document.getElementById(id),r=t.insertRow();arr.forEach(()=>{let c=r.insertCell();c.contentEditable=true;c.innerText='';});}
+</script></div></body></html>
